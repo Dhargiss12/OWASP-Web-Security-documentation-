@@ -1,0 +1,34 @@
+## Lab 05: User ID Controlled by Request Parameter
+
+- **Platform:** PortSwigger Web Security Academy
+- **Difficulty:** Apprentice
+- **Category:** Broken Access Control (A01)
+- **Vulnerability:** Horizontal Privilege Escalation
+- **Status:** Solved
+
+### Objective
+Access another user's account information by manipulating a user-controlled ID parameter.
+
+### Testing & Observation
+1. Logged in using the provided credentials (`wiener:peter`).
+2. Observed the `id` parameter in the account page URL.
+3. Intercepted the request using Burp Suite Repeater.
+4. Changed the `id` parameter from `wiener` to `carlos`.
+5. Successfully retrieved Carlos's API key.
+
+### Impact
+An attacker could access another user's sensitive account information without authorization.
+
+### Evidence
+![User ID Controlled by Request Parameter](evidence/05-user-id-controlled-by-request-parameter.png)
+
+### Prevention
+- Enforce server-side authorization checks.
+- Verify resource ownership before returning account information.
+- Never trust user-controlled identifiers without authorization checks.
+
+### Key Learning
+Changing a user ID in a request can lead to horizontal privilege escalation when the application fails to verify account ownership.
+
+### Reference
+[PortSwigger – User ID Controlled by Request Parameter](https://portswigger.net/web-security/access-control/lab-user-id-controlled-by-request-parameter)
